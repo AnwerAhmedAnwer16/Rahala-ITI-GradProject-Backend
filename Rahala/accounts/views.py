@@ -63,3 +63,5 @@ class RegisterView(generics.CreateAPIView):
             [user.email],
             fail_silently=False,
         )
+class CustomTokenObtainPairView(TokenObtainPairView):
+    
