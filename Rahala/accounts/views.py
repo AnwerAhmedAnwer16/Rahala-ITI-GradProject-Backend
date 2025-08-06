@@ -38,4 +38,28 @@ class RegisterView(generics.CreateAPIView):
                 'user': UserSerializer(user).data
             }, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-    
+
+
+    def send_verification_email(self, user):
+        token = default_token_generator.make_token(user)
+        uid = urlsafe_base64_encode(force_bytes(user.pk))
+        verification_link = f"{settings.FRONTEND_URL}/verify-email/{uid}/{token}/"
+        
+        subject = 'Verify your email address'
+        message = f'''
+        Hi {user.username},
+        
+        Please click the link below to verify your email address:
+        {verification_link}
+        
+        If you didn't create this account, please ignore this email.
+        '''
+        
+        send_mail(
+            subject,
+            message,
+            settings.DEFAULT_FROM_EMAIL,
+            [user.email],
+            fail_silently=False,
+        )
+
