@@ -32,3 +32,9 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return self.username
+
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete = models.CASCADE, related_name = 'profile')
+    first_name = models.CharField('first name', max_length = 15, blank = True)
+    last_name = models.CharField('last name', max_length = 15 , blank = True)
+    
