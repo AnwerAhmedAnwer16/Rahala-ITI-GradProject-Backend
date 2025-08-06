@@ -179,4 +179,4 @@ class PasswordResetRequestView(APIView):
             return Response({'error': 'User not found'}, status=status.HTTP_404_NOT_FOUND)
 
 class PasswordResetConfirmView(APIView):
-    
+    permission_classes = [permissions.AllowAny]
