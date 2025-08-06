@@ -15,3 +15,9 @@ from .models import User, Profile
 from .serializers import UserSerializer, ProfileSerializer, CustomTokenObtainPairSerializer
 
 # Create your views here.
+
+class RegisterView(generics.CreateAPIView):
+    
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [permissions.AllowAny]
