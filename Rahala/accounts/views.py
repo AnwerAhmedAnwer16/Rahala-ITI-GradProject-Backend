@@ -201,3 +201,5 @@ class PasswordResetConfirmView(APIView):
 
 class ChangePasswordView(APIView):
     permission_classes = [permissions.IsAuthenticated]
+    
+    def post(self, request):
