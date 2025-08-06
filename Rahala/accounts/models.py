@@ -40,7 +40,7 @@ class Profile(models.Model):
     bio = models.TextField('bio', blank = True)
     avatar = models.ImageField('avatar',  upload_to= 'avatars/', blank = True)
     country = models.CharField('country', max_length = 20 , blank = True)
-    gender = models.CharField('gender', choices = [('M','male'),('F','female')])
+    gender = models.CharField('gender', max_length = 20, choices = [('M','male'),('F','female')])
     
     def __str__(self):
         return f"{self.user.username}'s Profile"
