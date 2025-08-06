@@ -22,6 +22,7 @@ class RegisterView(generics.CreateAPIView):
     serializer_class = UserSerializer
     permission_classes = [permissions.AllowAny]
     
+    
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         
