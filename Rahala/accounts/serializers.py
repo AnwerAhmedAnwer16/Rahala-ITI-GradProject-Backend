@@ -7,4 +7,10 @@ class UserSerializer(serializers.ModeldSerializer):
         model = User
         fields = ['id', 'email', 'username', 'date_joined', 'is_verified']
         read_only_fields = ['id', 'date_joined', 'is_verified']
+
+class ProfileSerialzer(serializers.ModeldSerializer):
+    class meta:
+        model = Profile
+        fields '__all__'
+        read_only_fields = ['user']
         
