@@ -46,9 +46,9 @@ INSTALLED_APPS = [
     'corsheaders',
     'channels',
     'accounts.apps.AccountsConfig',
-    'trips.apps.TripsConfig',
-    'interactions.apps.InteractionsConfig',
-    'moderation.apps.ModerationConfig',
+    # 'trips.apps.TripsConfig',
+    # 'interactions.apps.InteractionsConfig',
+    # 'moderation.apps.ModerationConfig',
     ]
 
 MIDDLEWARE = [
