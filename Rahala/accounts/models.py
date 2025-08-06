@@ -6,7 +6,7 @@ from django.utils import timezone
 class CustomUserManager(BaseUserManager):
     def create_user(self, email, username, password = None, **extra_fileds):
         if not email:
-            raise ValueError "User Must Has an Email"
+            raise ValueError ('User Must Has an Email')
         email = self.normalize_email(email)
         user = self.model(email = email, username = username, **extra_fileds)
         user.set_password(password)
