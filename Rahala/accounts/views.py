@@ -106,3 +106,6 @@ class EmailVerificationView(APIView):
                 
         except (TypeError, ValueError, OverflowError, User.DoesNotExist):
             return Response({'error': 'Invalid verification link'}, status=status.HTTP_400_BAD_REQUEST)
+
+class ResendVerificationView(APIView):
+    
