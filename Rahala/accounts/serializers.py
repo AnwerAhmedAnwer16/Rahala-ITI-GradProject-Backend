@@ -4,4 +4,7 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 class UserSerializer(serializers.ModeldSerializer):
     class meta:
-        model = 
+        model = User
+        fields = ['id', 'email', 'username', 'date_joined', 'is_verified']
+        read_only_fields = ['id', 'date_joined', 'is_verified']
+        
