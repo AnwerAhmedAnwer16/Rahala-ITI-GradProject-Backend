@@ -24,3 +24,11 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_active = models.BooleanField('active', default = True)
     is_staff = models.BooleanField('staff', default = False)
     is_verified = models.BooleanField('verified', default = False)
+
+    objects = CustomUserManager()
+
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = [username]
+
+    def __str__(self):
+        return self.username
