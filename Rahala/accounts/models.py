@@ -37,4 +37,10 @@ class Profile(models.Model):
     user = models.OneToOneField(User, on_delete = models.CASCADE, related_name = 'profile')
     first_name = models.CharField('first name', max_length = 15, blank = True)
     last_name = models.CharField('last name', max_length = 15 , blank = True)
+    bio = models.TextFiled('bio', upload_to= 'avatars/', blank = True)
+    avatar = models.ImageField('avatar', blank = True)
+    country = models.CharField('country', max_length = 20 , blank = True)
+    gender = models.CharField('gender', choices = [('M','male'),('F','female')])
     
+    def __str__(self):
+        return f"{self.user.username}'s Profile"
