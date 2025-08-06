@@ -19,7 +19,7 @@ class CustomUserManager(BaseUserManager):
 
 class User(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField('Email', unique = True)
-    username = models.CharField('username', unique = True)
+    username = models.CharField('username', max_length = 20, unique = True)
     date_joined = models.DateTimeField('date joind', default = timezone.now)
     is_active = models.BooleanField('active', default = True)
     is_staff = models.BooleanField('staff', default = False)
