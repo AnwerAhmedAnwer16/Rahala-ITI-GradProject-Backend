@@ -73,3 +73,6 @@ class CustomTokenObtainPairView(TokenObtainPairView):
             user = User.objects.get(email=email)
             response.data['user'] = UserSerializer(user).data
         return response
+
+        
+class LogoutView(APIView):
