@@ -146,4 +146,35 @@ class ResendVerificationView(APIView):
             return Response({'error': 'User not found'}, status=status.HTTP_404_NOT_FOUND)
 
 class PasswordResetRequestView(APIView):
-        # permission_classes = [permissions.AllowAny]
+    permission_classes = [permissions.AllowAny]
+        def post(self, request):
+        email = request.data.get('email')
+        try:
+            user = User.objects.get(email=email)
+            token = default_token_generator.make_token(user)
+            uid = urlsafe_base64_encode(force_bytes(user.pk))
+            reset_link = f"{settings.FRONTEND_URL}/reset-password/{uid}/{token}/"
+            
+            subject = 'Password Reset Request'
+            message = f'''
+            Hi {user.username},
+            
+            You requested a password reset. Click the link below to reset your password:
+            {reset_link}
+            
+            If you didn't request this, please ignore this email.
+            '''
+            
+            send_mail(
+                subject,
+                message,
+                settings.DEFAULT_FROM_EMAIL,
+                [user.email],
+                fail_silently=False,
+            )
+            
+            return Response({'message': 'Password reset email sent'}, status=status.HTTP_200_OK)
+            
+        except User.DoesNotExist:
+            return Response({'error': 'User not found'}, status=status.HTTP_404_NOT_FOUND)
+
