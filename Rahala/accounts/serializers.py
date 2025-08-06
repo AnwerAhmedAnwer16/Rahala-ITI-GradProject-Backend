@@ -14,3 +14,11 @@ class ProfileSerialzer(serializers.ModeldSerializer):
         fields '__all__'
         read_only_fields = ['user']
         
+class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+    @classmethod
+    def get_token(cls, user):
+        token = super().get_token(user)
+        token['username'] = user.username
+        token['email'] = user.email
+        token['is_verified'] = user.is_verified
+        return token
