@@ -64,4 +64,12 @@ class RegisterView(generics.CreateAPIView):
             fail_silently=False,
         )
 class CustomTokenObtainPairView(TokenObtainPairView):
+        serializer_class = CustomTokenObtainPairSerializer
     
+    def post(self, request, *args, **kwargs):
+        response = super().post(request, *args, **kwargs)
+        if response.status_code == 200:
+            email = request.data.get('email')
+            user = User.objects.get(email=email)
+            response.data['user'] = UserSerializer(user).data
+        return response
