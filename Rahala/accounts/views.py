@@ -198,3 +198,5 @@ class PasswordResetConfirmView(APIView):
                 
         except (TypeError, ValueError, OverflowError, User.DoesNotExist):
             return Response({'error': 'Invalid reset link'}, status=status.HTTP_400_BAD_REQUEST)
+
+class ChangePasswordView(APIView):
