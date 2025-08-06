@@ -200,3 +200,4 @@ class PasswordResetConfirmView(APIView):
             return Response({'error': 'Invalid reset link'}, status=status.HTTP_400_BAD_REQUEST)
 
 class ChangePasswordView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
