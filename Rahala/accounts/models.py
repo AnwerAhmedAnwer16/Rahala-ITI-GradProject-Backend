@@ -18,4 +18,7 @@ class CustomUserManager(BaseUserManager):
         return self.create_user(email, username, password, **extra_fields)
 
 class User(AbstractBaseUser, PermissionsMixin):
+    email = models.EmailField('Email', unique = True)
+    username = models.CharField('username', unique = True)
+    date_joined = models.DateTimeField('date joind', default = timezone.now)
     
