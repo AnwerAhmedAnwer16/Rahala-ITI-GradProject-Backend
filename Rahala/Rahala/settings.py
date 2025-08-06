@@ -42,6 +42,10 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'corsheaders',
     'channels',
+    'accounts.apps.AccountsConfig',
+    'trips.apps.TripsConfig',
+    'interactions.apps.InteractionsConfig',
+    'moderation.apps.ModerationConfig',
     ]
 
 MIDDLEWARE = [
