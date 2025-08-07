@@ -24,25 +24,25 @@ class CustomUserManager(BaseUserManager):
         user.save(using=self.db)
         return user
 
- def create_superuser(self, email, username=None, password=None, **extra_fields):
-        extra_fields.setdefault("is_staff", True)
-        extra_fields.setdefault("is_superuser", True)
-        extra_fields.setdefault("is_verified", True) 
+    def create_superuser(self, email, username=None, password=None, **extra_fields):
+            extra_fields.setdefault("is_staff", True)
+            extra_fields.setdefault("is_superuser", True)
+            extra_fields.setdefault("is_verified", True) 
 
-        if extra_fields.get("is_staff") is not True:
-            raise ValueError("Superuser must have is_staff=True.")
-        if extra_fields.get("is_superuser") is not True:
-            raise ValueError("Superuser must have is_superuser=True.")
+            if extra_fields.get("is_staff") is not True:
+                raise ValueError("Superuser must have is_staff=True.")
+            if extra_fields.get("is_superuser") is not True:
+                raise ValueError("Superuser must have is_superuser=True.")
 
-        if username is None:
-            username = generate_username_from_email(email)
-            counter = 1
-            original_username = username
-            while User.objects.filter(username=username).exists():
-                username = f"{original_username}{counter}"
-                counter += 1
+            if username is None:
+                username = generate_username_from_email(email)
+                counter = 1
+                original_username = username
+                while User.objects.filter(username=username).exists():
+                    username = f"{original_username}{counter}"
+                    counter += 1
 
-        return self.create_user(email, username, password, **extra_fields)
+            return self.create_user(email, username, password, **extra_fields)
 
 class User(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField('Email', unique = True)
