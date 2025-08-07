@@ -145,3 +145,15 @@ class TripTagAddAPIView(APIView):
             added.append({'id': tag.id, 'name': tag.name})
 
         return Response(added, status=201)
+
+class TripTagRemoveAPIView(APIView):
+    permission_classes = [permissions.IsAuthenticated, IsOwner]
+
+    def delete(self, request, trip_id, tag_id):
+        trip = get_object_or_404(Trip, id=trip_id)
+        self.check_object_permissions(request, trip)
+
+        tag = get_object_or_404(TripTag, id=tag_id)
+        trip.tags.remove(tag)
+
+        return Response({'detail': f'Tag "{tag.name}" removed.'}, status=204)
