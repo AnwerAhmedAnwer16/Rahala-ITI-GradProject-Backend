@@ -103,3 +103,15 @@ class TripVideoUploadAPIView(APIView):
 
         return Response(uploaded, status=status.HTTP_201_CREATED)
     
+class TripImageDeleteAPIView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def delete(self, request, image_id):
+        image = get_object_or_404(TripImage, id=image_id)
+
+        if image.trip.user != request.user:
+            return Response({'detail': 'Permission denied.'}, status=status.HTTP_403_FORBIDDEN)
+
+        image.delete()
+        return Response({'detail': 'Image deleted.'}, status=status.HTTP_204_NO_CONTENT)
+
