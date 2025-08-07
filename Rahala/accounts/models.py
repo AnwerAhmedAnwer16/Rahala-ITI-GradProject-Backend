@@ -28,7 +28,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     objects = CustomUserManager()
 
     USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = [username]
+    # REQUIRED_FIELDS = [username]
 
     def __str__(self):
         return self.username
