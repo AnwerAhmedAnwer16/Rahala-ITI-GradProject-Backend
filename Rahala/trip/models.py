@@ -1,6 +1,8 @@
 
 from django.db import models
 from django.conf import settings
+from .validators import validate_image_file_extension, validate_video_file_extension
+
 
 def trip_image_path(instance, filename):
     return f'trips/{instance.trip.id}/images/{filename}'
@@ -28,7 +30,10 @@ class TripImage(models.Model):
         on_delete=models.CASCADE,
         related_name='images'
     )
-    image = models.ImageField(upload_to=trip_image_path)
+    image = models.ImageField(
+        upload_to=trip_image_path,
+        validators=[validate_image_file_extension]
+    )
 
 class TripVideo(models.Model):
     trip = models.ForeignKey(
@@ -36,8 +41,10 @@ class TripVideo(models.Model):
         on_delete=models.CASCADE,
         related_name='videos'
     )
-    video = models.FileField(upload_to=trip_video_path)
-
+    video = models.FileField(
+        upload_to=trip_video_path,
+        validators=[validate_video_file_extension]
+    )
 
 class TripTag(models.Model):
     trip = models.ForeignKey(
