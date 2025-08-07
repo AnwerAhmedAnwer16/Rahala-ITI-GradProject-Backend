@@ -44,4 +44,10 @@ class TripListAPIView(generics.ListAPIView):
     queryset = Trip.objects.all().order_by('-created_at')
     serializer_class = TripSerializer
 
+class TripDetailAPIView(generics.RetrieveAPIView):
+    queryset = Trip.objects.all()
+    serializer_class = TripSerializer
+    lookup_field = 'id'
+
+
 
