@@ -126,3 +126,22 @@ class TripVideoDeleteAPIView(APIView):
 
         video.delete()
         return Response({'detail': 'Video deleted.'}, status=status.HTTP_204_NO_CONTENT)
+
+class TripTagAddAPIView(APIView):
+    permission_classes = [permissions.IsAuthenticated, IsOwner]
+
+    def post(self, request, trip_id):
+        trip = get_object_or_404(Trip, id=trip_id)
+        self.check_object_permissions(request, trip)
+
+        tag_names = request.data.get('tags', [])
+        if not isinstance(tag_names, list) or not tag_names:
+            return Response({'detail': 'Provide a non-empty list of tag names.'}, status=400)
+
+        added = []
+        for name in tag_names:
+            tag, _ = TripTag.objects.get_or_create(name=name)
+            trip.tags.add(tag)
+            added.append({'id': tag.id, 'name': tag.name})
+
+        return Response(added, status=201)
