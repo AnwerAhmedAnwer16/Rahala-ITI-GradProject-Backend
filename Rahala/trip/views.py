@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from accounts.permissons import IsVerifiedUser, IsOwner
 from .models import Trip, TripImage, TripVideo, TripTag
-from .serializers import TripSerializer, TripImageSerializer, TripVideoSerializer
+from .serializers import TripSerializer, TripImageSerializer, TripVideoSerializer, TripTagSerializer
 from django.shortcuts import get_object_or_404
 
 class TripCreateAPIView(generics.CreateAPIView):
@@ -157,3 +157,13 @@ class TripTagRemoveAPIView(APIView):
         trip.tags.remove(tag)
 
         return Response({'detail': f'Tag "{tag.name}" removed.'}, status=204)
+
+class TripTagListForTripAPIView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request, trip_id):
+        trip = get_object_or_404(Trip, id=trip_id)
+        tags = trip.tags.all()
+        serializer = TripTagSerializer(tags, many=True)
+        return Response(serializer.data)
+
