@@ -85,3 +85,21 @@ class TripImageUploadAPIView(APIView):
 
         return Response(uploaded, status=status.HTTP_201_CREATED)
     
+class TripVideoUploadAPIView(APIView):
+    permission_classes = [permissions.IsAuthenticated, IsOwner]
+
+    def post(self, request, trip_id):
+        trip = get_object_or_404(Trip, id=trip_id)
+        self.check_object_permissions(request, trip)
+
+        videos = request.FILES.getlist('videos')
+        if not videos:
+            return Response({'detail': 'No videos uploaded.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        uploaded = []
+        for video in videos:
+            trip_video = TripVideo.objects.create(trip=trip, video=video)
+            uploaded.append(TripVideoSerializer(trip_video).data)
+
+        return Response(uploaded, status=status.HTTP_201_CREATED)
+    
