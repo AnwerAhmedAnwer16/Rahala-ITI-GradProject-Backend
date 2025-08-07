@@ -50,4 +50,11 @@ class TripDetailAPIView(generics.RetrieveAPIView):
     lookup_field = 'id'
 
 
+class TripUpdateAPIView(generics.UpdateAPIView):
+    queryset = Trip.objects.all()
+    serializer_class = TripSerializer
+    permission_classes = [permissions.IsAuthenticated, IsOwner]
+    lookup_field = 'id'
 
+    def perform_update(self, serializer):
+        serializer.save()
