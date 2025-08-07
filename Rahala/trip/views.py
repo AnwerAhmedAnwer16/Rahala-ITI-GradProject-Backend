@@ -1,12 +1,13 @@
 # trip/views.py
 
 from rest_framework import generics, status, permissions
+from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from accounts.permissons import IsVerifiedUser, IsOwner
-
 from .models import Trip, TripImage, TripVideo, TripTag
-from .serializers import TripSerializer
+from .serializers import TripSerializer, TripImageSerializer, TripVideoSerializer
+from django.shortcuts import get_object_or_404
 
 class TripCreateAPIView(generics.CreateAPIView):
     serializer_class = TripSerializer
@@ -58,3 +59,29 @@ class TripUpdateAPIView(generics.UpdateAPIView):
 
     def perform_update(self, serializer):
         serializer.save()
+
+class TripDeleteAPIView(generics.DestroyAPIView):
+    queryset = Trip.objects.all()
+    permission_classes = [permissions.IsAuthenticated, IsOwner]
+    lookup_field = 'id'
+
+class TripImageUploadAPIView(APIView):
+    permission_classes = [permissions.IsAuthenticated, IsOwner]
+
+    def post(self, request, trip_id):
+        trip = get_object_or_404(Trip, id=trip_id)
+
+        # Check ownership
+        self.check_object_permissions(request, trip)
+
+        images = request.FILES.getlist('images')
+        if not images:
+            return Response({'detail': 'No images uploaded.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        uploaded = []
+        for image in images:
+            trip_image = TripImage.objects.create(trip=trip, image=image)
+            uploaded.append(TripImageSerializer(trip_image).data)
+
+        return Response(uploaded, status=status.HTTP_201_CREATED)
+    
