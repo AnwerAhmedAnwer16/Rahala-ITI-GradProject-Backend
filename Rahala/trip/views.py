@@ -40,3 +40,8 @@ class TripCreateAPIView(generics.CreateAPIView):
         serializer = self.get_serializer(trip)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
+class TripListAPIView(generics.ListAPIView):
+    queryset = Trip.objects.all().order_by('-created_at')
+    serializer_class = TripSerializer
+
+
